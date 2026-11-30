@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.3](https://github.com/Apollogeddon/ignition-helm/compare/ignition-failover-v5.1.2...ignition-failover-v5.1.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** Bump the dependencies group across 2 directories with 1 update ([#142](https://github.com/Apollogeddon/ignition-helm/issues/142)) ([b3121e6](https://github.com/Apollogeddon/ignition-helm/commit/b3121e63524d6461bdc552da087844506f1508f9))
+
 ## [5.1.2](https://github.com/Apollogeddon/ignition-helm/compare/ignition-failover-v5.1.1...ignition-failover-v5.1.2) (2026-11-28)
 
 

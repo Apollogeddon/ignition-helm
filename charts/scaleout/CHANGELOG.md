@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.3](https://github.com/Apollogeddon/ignition-helm/compare/ignition-scaleout-v6.1.2...ignition-scaleout-v6.1.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** Bump the dependencies group across 2 directories with 1 update ([#142](https://github.com/Apollogeddon/ignition-helm/issues/142)) ([b3121e6](https://github.com/Apollogeddon/ignition-helm/commit/b3121e63524d6461bdc552da087844506f1508f9))
+
 ## [6.1.2](https://github.com/Apollogeddon/ignition-helm/compare/ignition-scaleout-v6.1.1...ignition-scaleout-v6.1.2) (2026-11-28)
 
 
