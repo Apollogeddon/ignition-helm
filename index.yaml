@@ -230,6 +230,25 @@ entries:
   ignition-failover:
   - apiVersion: v2
     appVersion: 8.3.10
+    created: "2026-11-30T23:38:06.464699647Z"
+    dependencies:
+    - name: ignition-common
+      repository: file://../common
+      version: '>=5.1.1'
+    description: A Helm chart for failover Ignition Gateway with combined frontend/backend
+      functionality
+    digest: 1e19b53290c69a8135bcbe8f09a5606ac5d28b700bd173d33a151d6ad3c3a506
+    keywords:
+    - ignition
+    - scada
+    - failover
+    name: ignition-failover
+    type: application
+    urls:
+    - https://github.com/Apollogeddon/ignition-helm/releases/download/ignition-failover-v5.1.4/ignition-failover-5.1.4.tgz
+    version: 5.1.4
+  - apiVersion: v2
+    appVersion: 8.3.10
     created: "2026-11-30T21:26:46.751653106Z"
     dependencies:
     - name: ignition-common
@@ -656,6 +675,25 @@ entries:
     - https://github.com/Apollogeddon/ignition-helm/releases/download/ignition-failover-1.1.0/ignition-failover-1.1.0.tgz
     version: 1.1.0
   ignition-scaleout:
+  - apiVersion: v2
+    appVersion: 8.3.10
+    created: "2026-11-30T23:38:06.627635845Z"
+    dependencies:
+    - name: ignition-common
+      repository: file://../common
+      version: '>=5.1.1'
+    description: A Helm chart for scaleout Ignition Gateways, with backend gateways
+      for devices and history and scalable frontend gateways for Perspective
+    digest: d5170dfa420e22b81adb1895bd587b27c411bf317255ca2e82541dc3a21a7ae0
+    keywords:
+    - ignition
+    - scada
+    - scaleout
+    name: ignition-scaleout
+    type: application
+    urls:
+    - https://github.com/Apollogeddon/ignition-helm/releases/download/ignition-scaleout-v6.1.4/ignition-scaleout-6.1.4.tgz
+    version: 6.1.4
   - apiVersion: v2
     appVersion: 8.3.10
     created: "2026-11-30T21:26:46.945560822Z"
@@ -1107,4 +1145,4 @@ entries:
     urls:
     - https://github.com/Apollogeddon/ignition-helm/releases/download/ignition-scaleout-1.1.0/ignition-scaleout-1.1.0.tgz
     version: 1.1.0
-generated: "2026-11-30T21:26:46.945825038Z"
+generated: "2026-11-30T23:38:06.627816757Z"
