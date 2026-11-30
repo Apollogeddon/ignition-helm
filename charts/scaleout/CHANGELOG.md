@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.4](https://github.com/Apollogeddon/ignition-helm/compare/ignition-scaleout-v6.1.3...ignition-scaleout-v6.1.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **charts:** Name a pair's gateways after the master, so a backup's sync doesn't break its gan link ([#144](https://github.com/Apollogeddon/ignition-helm/issues/144)) ([0fb5013](https://github.com/Apollogeddon/ignition-helm/commit/0fb5013724d13111e230dad5901c3693fbc3050a))
+
 ## [6.1.3](https://github.com/Apollogeddon/ignition-helm/compare/ignition-scaleout-v6.1.2...ignition-scaleout-v6.1.3) (2026-11-30)
 
 
