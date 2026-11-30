@@ -64,7 +64,7 @@ jobs:
 
       # the installer's tag pins the cosign version, so Dependabot updates both
       - name: Set up cosign
-        uses: sigstore/cosign-installer@v4.1.3
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Release the new chart versions
         id: release
