@@ -1,5 +1,5 @@
 {
   "charts/common": "5.1.1",
-  "charts/failover": "5.1.3",
-  "charts/scaleout": "6.1.3"
+  "charts/failover": "5.1.4",
+  "charts/scaleout": "6.1.4"
 }
