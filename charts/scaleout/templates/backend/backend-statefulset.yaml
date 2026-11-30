@@ -49,11 +49,12 @@ spec:
         - name: EAM_SETUP_INSTALLSELECTION
           value: {{ .Values.backend.eam.role | quote }}
         # expands $(GATEWAY_SYSTEM_NAME) in args; without it the backend is named
-        # literally "$(GATEWAY_SYSTEM_NAME)" on the Gateway Network
+        # literally "$(GATEWAY_SYSTEM_NAME)" on the Gateway Network. Both backends of a pair take the
+        # Master's name: Ignition names a Backup after its Master, with -backup, when it syncs, so a
+        # Backup started under its own pod's name is renamed then, which breaks its Gateway Network
+        # connection to the Master
         - name: GATEWAY_SYSTEM_NAME
-          valueFrom:
-            fieldRef:
-              fieldPath: metadata.name
+          value: {{ printf "%s-backend-0" (include "ignition.name" .) | quote }}
         {{- if include "ignition-common.activeRoutingEnabled" (dict "values" .Values.backend) }}
         - name: IGNITION_READY_REQUIRES_BACKUP_SYNC
           value: "true"

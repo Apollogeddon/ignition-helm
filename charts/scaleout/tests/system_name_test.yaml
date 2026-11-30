@@ -16,16 +16,20 @@ tests:
               fieldRef:
                 fieldPath: metadata.name
 
-  - it: should define GATEWAY_SYSTEM_NAME for the backend args
+  # a Backup started under its own name is renamed after its Master when it syncs, which breaks its
+  # Gateway Network connection: both backends of a pair take the Master's name
+  - it: should name both backends of a pair after the Master
     template: templates/backend/backend-statefulset.yaml
+    set:
+      backend:
+        redundancy:
+          enabled: true
     asserts:
       - contains:
           path: spec.template.spec.containers[0].env
           content:
             name: GATEWAY_SYSTEM_NAME
-            valueFrom:
-              fieldRef:
-                fieldPath: metadata.name
+            value: ignition-scaleout-backend-0
 
   - it: should point the frontend EAM Agent at the backend Controller's gateway name
     template: templates/frontend/frontend-statefulset.yaml

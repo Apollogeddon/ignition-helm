@@ -1,0 +1,28 @@
+suite: Ignition Failover Gateway System Name
+values:
+  - values/required.yaml
+templates:
+  - templates/ignition-statefulset.yaml
+tests:
+  # a Backup started under its own name is renamed after its Master when it syncs, which breaks its
+  # Gateway Network connection: both gateways of a pair take the Master's name
+  - it: should name both gateways of a pair after the Master
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GATEWAY_SYSTEM_NAME
+            value: ignition-failover-0
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: $(GATEWAY_SYSTEM_NAME)
+
+  - it: should follow applicationName in the name
+    set:
+      applicationName: plant
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GATEWAY_SYSTEM_NAME
+            value: plant-0
