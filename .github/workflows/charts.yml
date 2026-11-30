@@ -69,8 +69,20 @@ jobs:
           python-version: '3.x'
           check-latest: true
 
+      # GitHub's release download sometimes answers chart-testing's with an HTTP 618, which curl doesn't
+      # retry: one more try, after a pause, rather than failing the job before it starts
       - name: Set up chart-testing
+        id: chart-testing
         if: inputs.charts
+        continue-on-error: true
+        uses: helm/chart-testing-action@v2.9.0
+
+      - name: Wait before retrying chart-testing
+        if: inputs.charts && steps.chart-testing.outcome == 'failure'
+        run: sleep 30
+
+      - name: Set up chart-testing (retry)
+        if: inputs.charts && steps.chart-testing.outcome == 'failure'
         uses: helm/chart-testing-action@v2.9.0
 
       # Before "Update dependencies": that step rewrites Chart.lock when a release bumps
@@ -215,7 +227,19 @@ jobs:
           python-version: '3.x'
           check-latest: true
 
+      # GitHub's release download sometimes answers chart-testing's with an HTTP 618, which curl doesn't
+      # retry: one more try, after a pause, rather than failing the job before it starts
       - name: Set up chart-testing
+        id: chart-testing
+        continue-on-error: true
+        uses: helm/chart-testing-action@v2.9.0
+
+      - name: Wait before retrying chart-testing
+        if: steps.chart-testing.outcome == 'failure'
+        run: sleep 30
+
+      - name: Set up chart-testing (retry)
+        if: steps.chart-testing.outcome == 'failure'
         uses: helm/chart-testing-action@v2.9.0
 
       # Before "Update dependencies": that step rewrites Chart.lock when a release bumps
