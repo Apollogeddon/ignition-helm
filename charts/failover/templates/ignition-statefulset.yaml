@@ -45,10 +45,11 @@ spec:
         env:
         - name: EAM_SETUP_INSTALLSELECTION
           value: {{ .Values.ignition.eam.role | quote }}
+        # both gateways of a pair take the Master's name (-n in args, on every start): Ignition names a
+        # Backup after its Master, with -backup, when it syncs, so a Backup started under its own pod's
+        # name is renamed then, and the rename breaks its Gateway Network connection to the Master
         - name: GATEWAY_SYSTEM_NAME
-          valueFrom:
-            fieldRef:
-              fieldPath: metadata.name
+          value: {{ printf "%s-0" (include "ignition.name" .) | quote }}
         {{- if .Values.ignition.redundancy.enabled }}
         # health-check.sh -l asks the Master whether a Backup Active beside it is stuck
         - name: IGNITION_REDUNDANCY_MASTER_URL

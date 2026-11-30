@@ -54,8 +54,8 @@ spec:
         {{- end }}
         - name: EAM_SETUP_INSTALLSELECTION
           value: {{ .Values.frontend.eam.role | quote }}
-        # the Controller's Gateway Network name: backends are named after their
-        # pod (GATEWAY_SYSTEM_NAME), and backend-0 is the Master of a redundant pair
+        # the Controller's Gateway Network name: the backends are named after
+        # backend-0, the Master of a redundant pair (GATEWAY_SYSTEM_NAME)
         - name: EAM_AGENT_CONTROLLERSERVERNAME
           value: {{ printf "%s-backend-0" (include "ignition.name" .) | quote }}
         - name: GATEWAY_SYSTEM_NAME
