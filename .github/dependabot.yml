@@ -1,14 +1,4 @@
 version: 2
-# @apollogeddon packages come from GitHub Packages, which Dependabot can't read without a
-# token, even for a public package: PACKAGES_TOKEN is a read:packages Dependabot secret.
-registries:
-  npm-github:
-    type: npm-registry
-    url: https://npm.pkg.github.com
-    # No .npmrc is committed (it holds a token), so name the scope this registry serves.
-    scope: "@apollogeddon"
-    token: ${{ secrets.PACKAGES_TOKEN }}
-
 updates:
   - package-ecosystem: "helm"
     directories:
@@ -33,15 +23,10 @@ updates:
     directories:
       - "/"
       - "/webpage"
-    registries:
-      - npm-github
     schedule:
       interval: "daily"
     open-pull-requests-limit: 10
     groups:
-      # our own packages, apart from the rest so they never wait on a third-party update
-      apollogeddon:
-        patterns: ["@apollogeddon/*"]
       dependencies:
         patterns: ["*"]
     # release-please only releases a chart for commits under its directory, so this

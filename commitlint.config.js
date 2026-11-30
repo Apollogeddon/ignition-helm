@@ -1,7 +1,5 @@
-import baseConfig from "@apollogeddon/forgejs/commitlint.config.cjs";
-
-/** @type {import('@commitlint/types').UserConfig} */
+/** @type {import("@commitlint/types").UserConfig} */
 export default {
-  extends: baseConfig.extends,
+  extends: ["@commitlint/config-conventional"],
   // Add project-specific rules here
 };
