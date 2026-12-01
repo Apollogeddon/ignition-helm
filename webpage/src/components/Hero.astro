@@ -246,4 +246,18 @@ helm install my-ignition ignition-charts/ignition-failover \\
       padding: 4.5rem 1rem 3.5rem;
     }
   }
+
+  /* a phone: the buttons stack in one even column */
+  @media (max-width: 480px) {
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 20rem;
+      margin-inline: auto;
+    }
+
+    .actions .btn {
+      justify-content: center;
+    }
+  }
 </style>
