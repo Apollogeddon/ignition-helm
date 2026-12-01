@@ -433,13 +433,25 @@ h6 {
   white-space: nowrap;
 }
 
+/* table code wraps between its words only (ProseEnhance puts each in a .code-word), never inside a flag */
 .prose td code {
   white-space: nowrap;
 }
 
-/* a long default can still wrap, between words */
-.prose td:last-child code {
+.prose td code:has(.code-word) {
   white-space: normal;
+}
+
+.prose td code .code-word {
+  white-space: nowrap;
+}
+
+/* a phone: tighter cells, so a column fits a long flag or value */
+@media (max-width: 480px) {
+  .prose th,
+  .prose td {
+    padding: 0.5rem 0.625rem;
+  }
 }
 
 .prose blockquote {

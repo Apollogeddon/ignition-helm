@@ -1,5 +1,6 @@
 <!--
-  Finishes a docs page's rendered Markdown: each table goes in a frame that scrolls sideways, each h2 and h3 gets a
+  Finishes a docs page's rendered Markdown: each table goes in a frame that scrolls sideways, its code wraps only
+  between words (never after a flag's dashes, so --create-namespace stays whole on a phone), each h2 and h3 gets a
   "#" link to itself (shown on hover), and each code block (not a diagram) a copy button. A frame that scrolls takes keyboard focus.
 -->
 <script>
@@ -9,6 +10,22 @@
     wrap.className = "table-wrap";
     table.replaceWith(wrap);
     wrap.append(table);
+  }
+
+  // each word of a table's inline code in a span that doesn't wrap, so the code breaks only at its spaces;
+  // the text is unchanged, so it copies as written
+  for (const code of document.querySelectorAll<HTMLElement>(".prose td code")) {
+    const text = code.textContent ?? "";
+    if (code.childElementCount > 0 || !text.includes(" ")) continue;
+    code.replaceChildren(
+      ...text.split(/( +)/).map((part) => {
+        if (part.trim() === "") return document.createTextNode(part);
+        const word = document.createElement("span");
+        word.className = "code-word";
+        word.textContent = part;
+        return word;
+      }),
+    );
   }
 
   for (const heading of document.querySelectorAll<HTMLHeadingElement>(".prose :is(h2, h3)[id]")) {
