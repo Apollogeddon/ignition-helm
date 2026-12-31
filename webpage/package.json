@@ -15,7 +15,7 @@
     "type": "astro sync && tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/inter": "6.0.0",
+    "@fontsource/inter": "6.0.1",
     "astro": "7.5.3",
     "astro-mermaid": "2.2.2",
     "sharp": "0.35.6"
